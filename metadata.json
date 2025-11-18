@@ -1,0 +1,5 @@
+{
+  "name": "Scene-Sync Subtitles v13",
+  "description": "An application to generate subtitles for a video using AI. It can either transcribe and analyze the full audio track to create a detailed script, or generate atmospheric subtitles from video scene keyframes.",
+  "requestFramePermissions": []
+}
