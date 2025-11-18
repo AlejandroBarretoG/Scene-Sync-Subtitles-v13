@@ -59,7 +59,7 @@ const getFrameDiff = (sig1: { luminance: number, histogram: number[] }, sig2: { 
     
     let histDiff = 0;
     for (let i = 0; i < sig1.histogram.length; i++) {
-        histDiff += Math.abs(sig1.histogram[i] - sig1.histogram[i]);
+        histDiff += Math.abs(sig1.histogram[i] - sig2.histogram[i]);
     }
     
     // Combine differences. Weight luminance difference more heavily.
@@ -2468,17 +2468,16 @@ Strictly adhere to the provided JSON schema. Do not add any extra text or explan
 
   const handleDeleteSubtitle = useCallback((trackId: string, subtitleId: number) => {
     setState(prev => {
-        const newState = { ...prev };
         const getUpdatedTrack = (track: Subtitle[]) => track.filter(sub => sub.id !== subtitleId);
         
         switch (trackId) {
-            case 'dialogue': newState.dialogueTrack = getUpdatedTrack(prev.dialogueTrack); break;
-            case 'sfx': newState.sfxTrack = getUpdatedTrack(prev.sfxTrack); break;
-            case 'music': newState.musicTrack = getUpdatedTrack(prev.musicTrack); break;
-            case 'ambience': newState.audioAmbienceTrack = getUpdatedTrack(prev.audioAmbienceTrack); break;
-            case 'video_ambience': newState.videoAmbienceTrack = getUpdatedTrack(prev.videoAmbienceTrack); break;
+            case 'dialogue': return { ...prev, dialogueTrack: getUpdatedTrack(prev.dialogueTrack) };
+            case 'sfx': return { ...prev, sfxTrack: getUpdatedTrack(prev.sfxTrack) };
+            case 'music': return { ...prev, musicTrack: getUpdatedTrack(prev.musicTrack) };
+            case 'ambience': return { ...prev, audioAmbienceTrack: getUpdatedTrack(prev.audioAmbienceTrack) };
+            case 'video_ambience': return { ...prev, videoAmbienceTrack: getUpdatedTrack(prev.videoAmbienceTrack) };
         }
-        return newState;
+        return prev;
     });
   }, [setState]);
 
